@@ -141,15 +141,17 @@ img{display:block}
 #s6 p{margin-top:14px;font-size:16px;line-height:1.45;color:var(--cloud)}
 
 /* S7 logo */
-#s7{background:var(--plum);color:var(--white);align-items:center;text-align:center;justify-content:flex-end;padding-bottom:70px}
-#s7 .mosaic{position:absolute;top:0;left:0;right:0;height:50%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+#s7{background:var(--plum);color:var(--white);padding:0}
+#s7 .mosaic{position:absolute;top:52px;left:0;right:0;height:calc(46% - 52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;overflow:hidden;border-bottom:6px solid var(--coral)}
+#s7 .mosaic img{min-height:0}
+#s7 .lower{position:absolute;left:0;right:0;top:46%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 28px 40px}
 #s7 .mosaic img{width:100%;height:100%;object-fit:cover;opacity:0}
 .on#s7 .mosaic img{animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
 .on#s7 .mosaic img:nth-child(2){animation-delay:.12s} .on#s7 .mosaic img:nth-child(3){animation-delay:.24s} .on#s7 .mosaic img:nth-child(4){animation-delay:.36s}
-#s7 .logo{width:min(78%,300px);height:auto}
+#s7 .logo{width:min(80%,300px);height:auto;flex:none}
 .on#s7 .logo{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
 #s7 .tag{margin-top:18px;font-weight:800;font-size:clamp(28px,8.5vw,38px);letter-spacing:-.02em}
-#s7 .sub{margin-top:10px;font-size:16px;color:var(--coral);font-weight:600}
+#s7 .sub{margin-top:10px;font-size:16px;line-height:1.4;color:var(--coral);font-weight:600;max-width:24ch}
 
 /* S8 inside */
 #s8{background:var(--royal);color:var(--white)}
@@ -298,10 +300,12 @@ img{display:block}
         <img data-p="1772724317813-c7aec42c9d26" alt="Friends making pizza together">
         <img data-p="1549476464-37392f717541" alt="A local gym">
       </div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-109.34 -102.89 523.78 134.41" role="img" class="logo"><title>atLocal logo, for dark backgrounds</title><ellipse cx="-56.09" cy="15.52" rx="24.25" ry="4" fill="#E14565"/><g fill="#FFFFFF"><path d="M-18.94 -36.65A40.42 40.42 0 1 0 -91.92 -30.26L-72.99 -41.19A18.56 18.56 0 1 1 -39.48 -44.12A10.93 10.93 0 0 0 -18.94 -36.65Z"/><path d="M-95.18 -39.5L-91.92 -30.26L-59.6 10.78Q-56.09 15.52 -52.59 10.78C-45.78 1.5 -35.06 -9.23 -35.06 -15.83Q-35.06 -22.42 -40.42 -26.55L-49.37 -33.52A18.56 18.56 0 0 1 -74.76 -45.36Z"/><circle cx="-56.92" cy="-50.47" r="8.66"/></g><path d="M22.4 1.2Q16.5 1.2 12.2 -0.7Q7.9 -2.6 5.6 -6.15Q3.3 -9.7 3.3 -14.6Q3.3 -19.2 5.4 -22.75Q7.5 -26.3 11.85 -28.7Q16.2 -31.1 22.7 -32.1L39.4 -34.8V-23.8L25.4 -21.3Q22.2 -20.7 20.5 -19.25Q18.8 -17.8 18.8 -15.1Q18.8 -12.6 20.7 -11.2Q22.6 -9.8 25.4 -9.8Q29.1 -9.8 31.9 -11.4Q34.7 -13 36.25 -15.75Q37.8 -18.5 37.8 -21.8V-36Q37.8 -39.1 35.35 -41.2Q32.9 -43.3 28.7 -43.3Q24.7 -43.3 21.65 -41.1Q18.6 -38.9 17.2 -35.3L5.2 -41Q6.8 -45.6 10.3 -48.9Q13.8 -52.2 18.7 -54Q23.6 -55.8 29.4 -55.8Q36.3 -55.8 41.6 -53.3Q46.9 -50.8 49.85 -46.35Q52.8 -41.9 52.8 -36V0H38.8V-8.8L42.2 -9.4Q39.8 -5.8 36.9 -3.45Q34 -1.1 30.4 0.05Q26.8 1.2 22.4 1.2ZM85.77 0.6Q75.87 0.6 70.42 -4.75Q64.97 -10.1 64.97 -19.7V-41.6H55.77V-54.6H56.27Q60.47 -54.6 62.72 -56.7Q64.97 -58.8 64.97 -63V-67H79.97V-54.6H92.77V-41.6H79.97V-20.7Q79.97 -17.9 80.97 -16.05Q81.97 -14.2 84.07 -13.3Q86.17 -12.4 89.27 -12.4Q89.97 -12.4 90.87 -12.5Q91.77 -12.6 92.77 -12.7V0Q91.27 0.2 89.37 0.4Q87.47 0.6 85.77 0.6ZM104.81 19.52V-90.89H134.09V-78.69H118.84V7.32H134.09V19.52ZM361.08 19.52V7.32H376.33V-78.69H361.08V-90.89H390.36V19.52Z" fill="#E14565"/><path d="M141.5 0V-75.7H156.5V0ZM191.27 1.2Q183.17 1.2 176.52 -2.5Q169.87 -6.2 165.92 -12.65Q161.97 -19.1 161.97 -27.3Q161.97 -35.6 165.92 -42Q169.87 -48.4 176.52 -52.1Q183.17 -55.8 191.27 -55.8Q199.37 -55.8 205.97 -52.1Q212.57 -48.4 216.52 -42Q220.47 -35.6 220.47 -27.3Q220.47 -19.1 216.52 -12.65Q212.57 -6.2 205.97 -2.5Q199.37 1.2 191.27 1.2ZM191.27 -12.3Q195.37 -12.3 198.42 -14.2Q201.47 -16.1 203.22 -19.5Q204.97 -22.9 204.97 -27.3Q204.97 -31.7 203.22 -35.05Q201.47 -38.4 198.42 -40.35Q195.37 -42.3 191.27 -42.3Q187.17 -42.3 184.07 -40.35Q180.97 -38.4 179.22 -35.05Q177.47 -31.7 177.47 -27.3Q177.47 -22.9 179.22 -19.5Q180.97 -16.1 184.07 -14.2Q187.17 -12.3 191.27 -12.3ZM252.74 1.2Q244.54 1.2 237.99 -2.55Q231.44 -6.3 227.59 -12.8Q223.74 -19.3 223.74 -27.4Q223.74 -35.5 227.54 -41.95Q231.34 -48.4 237.94 -52.1Q244.54 -55.8 252.74 -55.8Q258.84 -55.8 264.04 -53.7Q269.24 -51.6 272.94 -47.85Q276.64 -44.1 278.24 -39L265.24 -33.4Q263.84 -37.5 260.49 -39.9Q257.14 -42.3 252.74 -42.3Q248.84 -42.3 245.79 -40.4Q242.74 -38.5 240.99 -35.1Q239.24 -31.7 239.24 -27.3Q239.24 -22.9 240.99 -19.5Q242.74 -16.1 245.79 -14.2Q248.84 -12.3 252.74 -12.3Q257.24 -12.3 260.54 -14.7Q263.84 -17.1 265.24 -21.2L278.24 -15.5Q276.74 -10.7 273.04 -6.9Q269.34 -3.1 264.14 -0.95Q258.94 1.2 252.74 1.2ZM300.6 1.2Q294.7 1.2 290.4 -0.7Q286.1 -2.6 283.8 -6.15Q281.5 -9.7 281.5 -14.6Q281.5 -19.2 283.6 -22.75Q285.7 -26.3 290.05 -28.7Q294.4 -31.1 300.9 -32.1L317.6 -34.8V-23.8L303.6 -21.3Q300.4 -20.7 298.7 -19.25Q297 -17.8 297 -15.1Q297 -12.6 298.9 -11.2Q300.8 -9.8 303.6 -9.8Q307.3 -9.8 310.1 -11.4Q312.9 -13 314.45 -15.75Q316 -18.5 316 -21.8V-36Q316 -39.1 313.55 -41.2Q311.1 -43.3 306.9 -43.3Q302.9 -43.3 299.85 -41.1Q296.8 -38.9 295.4 -35.3L283.4 -41Q285 -45.6 288.5 -48.9Q292 -52.2 296.9 -54Q301.8 -55.8 307.6 -55.8Q314.5 -55.8 319.8 -53.3Q325.1 -50.8 328.05 -46.35Q331 -41.9 331 -36V0H317V-8.8L320.4 -9.4Q318 -5.8 315.1 -3.45Q312.2 -1.1 308.6 0.05Q305 1.2 300.6 1.2ZM338.67 0V-75.7H353.67V0Z" fill="#FFFFFF"/></svg>
+      <div class="lower">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-109.34 -102.89 523.78 134.41" role="img" class="logo"><title>atLocal logo, for dark backgrounds</title><ellipse cx="-56.09" cy="15.52" rx="24.25" ry="4" fill="#E14565"/><g fill="#FFFFFF"><path d="M-18.94 -36.65A40.42 40.42 0 1 0 -91.92 -30.26L-72.99 -41.19A18.56 18.56 0 1 1 -39.48 -44.12A10.93 10.93 0 0 0 -18.94 -36.65Z"/><path d="M-95.18 -39.5L-91.92 -30.26L-59.6 10.78Q-56.09 15.52 -52.59 10.78C-45.78 1.5 -35.06 -9.23 -35.06 -15.83Q-35.06 -22.42 -40.42 -26.55L-49.37 -33.52A18.56 18.56 0 0 1 -74.76 -45.36Z"/><circle cx="-56.92" cy="-50.47" r="8.66"/></g><path d="M22.4 1.2Q16.5 1.2 12.2 -0.7Q7.9 -2.6 5.6 -6.15Q3.3 -9.7 3.3 -14.6Q3.3 -19.2 5.4 -22.75Q7.5 -26.3 11.85 -28.7Q16.2 -31.1 22.7 -32.1L39.4 -34.8V-23.8L25.4 -21.3Q22.2 -20.7 20.5 -19.25Q18.8 -17.8 18.8 -15.1Q18.8 -12.6 20.7 -11.2Q22.6 -9.8 25.4 -9.8Q29.1 -9.8 31.9 -11.4Q34.7 -13 36.25 -15.75Q37.8 -18.5 37.8 -21.8V-36Q37.8 -39.1 35.35 -41.2Q32.9 -43.3 28.7 -43.3Q24.7 -43.3 21.65 -41.1Q18.6 -38.9 17.2 -35.3L5.2 -41Q6.8 -45.6 10.3 -48.9Q13.8 -52.2 18.7 -54Q23.6 -55.8 29.4 -55.8Q36.3 -55.8 41.6 -53.3Q46.9 -50.8 49.85 -46.35Q52.8 -41.9 52.8 -36V0H38.8V-8.8L42.2 -9.4Q39.8 -5.8 36.9 -3.45Q34 -1.1 30.4 0.05Q26.8 1.2 22.4 1.2ZM85.77 0.6Q75.87 0.6 70.42 -4.75Q64.97 -10.1 64.97 -19.7V-41.6H55.77V-54.6H56.27Q60.47 -54.6 62.72 -56.7Q64.97 -58.8 64.97 -63V-67H79.97V-54.6H92.77V-41.6H79.97V-20.7Q79.97 -17.9 80.97 -16.05Q81.97 -14.2 84.07 -13.3Q86.17 -12.4 89.27 -12.4Q89.97 -12.4 90.87 -12.5Q91.77 -12.6 92.77 -12.7V0Q91.27 0.2 89.37 0.4Q87.47 0.6 85.77 0.6ZM104.81 19.52V-90.89H134.09V-78.69H118.84V7.32H134.09V19.52ZM361.08 19.52V7.32H376.33V-78.69H361.08V-90.89H390.36V19.52Z" fill="#E14565"/><path d="M141.5 0V-75.7H156.5V0ZM191.27 1.2Q183.17 1.2 176.52 -2.5Q169.87 -6.2 165.92 -12.65Q161.97 -19.1 161.97 -27.3Q161.97 -35.6 165.92 -42Q169.87 -48.4 176.52 -52.1Q183.17 -55.8 191.27 -55.8Q199.37 -55.8 205.97 -52.1Q212.57 -48.4 216.52 -42Q220.47 -35.6 220.47 -27.3Q220.47 -19.1 216.52 -12.65Q212.57 -6.2 205.97 -2.5Q199.37 1.2 191.27 1.2ZM191.27 -12.3Q195.37 -12.3 198.42 -14.2Q201.47 -16.1 203.22 -19.5Q204.97 -22.9 204.97 -27.3Q204.97 -31.7 203.22 -35.05Q201.47 -38.4 198.42 -40.35Q195.37 -42.3 191.27 -42.3Q187.17 -42.3 184.07 -40.35Q180.97 -38.4 179.22 -35.05Q177.47 -31.7 177.47 -27.3Q177.47 -22.9 179.22 -19.5Q180.97 -16.1 184.07 -14.2Q187.17 -12.3 191.27 -12.3ZM252.74 1.2Q244.54 1.2 237.99 -2.55Q231.44 -6.3 227.59 -12.8Q223.74 -19.3 223.74 -27.4Q223.74 -35.5 227.54 -41.95Q231.34 -48.4 237.94 -52.1Q244.54 -55.8 252.74 -55.8Q258.84 -55.8 264.04 -53.7Q269.24 -51.6 272.94 -47.85Q276.64 -44.1 278.24 -39L265.24 -33.4Q263.84 -37.5 260.49 -39.9Q257.14 -42.3 252.74 -42.3Q248.84 -42.3 245.79 -40.4Q242.74 -38.5 240.99 -35.1Q239.24 -31.7 239.24 -27.3Q239.24 -22.9 240.99 -19.5Q242.74 -16.1 245.79 -14.2Q248.84 -12.3 252.74 -12.3Q257.24 -12.3 260.54 -14.7Q263.84 -17.1 265.24 -21.2L278.24 -15.5Q276.74 -10.7 273.04 -6.9Q269.34 -3.1 264.14 -0.95Q258.94 1.2 252.74 1.2ZM300.6 1.2Q294.7 1.2 290.4 -0.7Q286.1 -2.6 283.8 -6.15Q281.5 -9.7 281.5 -14.6Q281.5 -19.2 283.6 -22.75Q285.7 -26.3 290.05 -28.7Q294.4 -31.1 300.9 -32.1L317.6 -34.8V-23.8L303.6 -21.3Q300.4 -20.7 298.7 -19.25Q297 -17.8 297 -15.1Q297 -12.6 298.9 -11.2Q300.8 -9.8 303.6 -9.8Q307.3 -9.8 310.1 -11.4Q312.9 -13 314.45 -15.75Q316 -18.5 316 -21.8V-36Q316 -39.1 313.55 -41.2Q311.1 -43.3 306.9 -43.3Q302.9 -43.3 299.85 -41.1Q296.8 -38.9 295.4 -35.3L283.4 -41Q285 -45.6 288.5 -48.9Q292 -52.2 296.9 -54Q301.8 -55.8 307.6 -55.8Q314.5 -55.8 319.8 -53.3Q325.1 -50.8 328.05 -46.35Q331 -41.9 331 -36V0H317V-8.8L320.4 -9.4Q318 -5.8 315.1 -3.45Q312.2 -1.1 308.6 0.05Q305 1.2 300.6 1.2ZM338.67 0V-75.7H353.67V0Z" fill="#FFFFFF"/></svg>
 
-      <div class="tag rise" style="--d:.6s">Creator Network</div>
-      <div class="sub rise" style="--d:.9s">Local creators. Local businesses. Real connection.</div>
+        <div class="tag rise" style="--d:.6s">Creator Network</div>
+        <div class="sub rise" style="--d:.9s">Local creators. Local businesses. Real connection.</div>
+      </div>
     </section>
 
     <section class="scene" id="s8" data-dur="6500">
@@ -401,74 +405,106 @@ var DEFAULT_FROM = "Jamie";
     if(master) master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.02)});
   function audioInit(){
     try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
-    master=ctx.createGain();master.connect(ctx.destination);
-    musicBus=ctx.createGain();musicBus.gain.value=0;musicBus.connect(master);
-    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);
+    /* master: gentle glue compressor so hits punch without clipping */
+    var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=.004;comp.release.value=.18;
+    comp.connect(ctx.destination);
+    master=ctx.createGain();master.connect(comp);
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*1,ctx.sampleRate);
     var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    /* small room reverb from a decaying noise impulse: takes the "bare beep" edge off */
+    var len=Math.floor(ctx.sampleRate*1.4),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(var c=0;c<2;c++){var ch=ir.getChannelData(c);for(var j=0;j<len;j++)ch[j]=(Math.random()*2-1)*Math.pow(1-j/len,3.2)}
+    verb=ctx.createConvolver();verb.buffer=ir;var vg=ctx.createGain();vg.gain.value=.32;verb.connect(vg);vg.connect(master);
+    musicBus=ctx.createGain();musicBus.gain.value=0;musicBus.connect(master);
+    musicSend=ctx.createGain();musicSend.gain.value=.5;musicBus.connect(musicSend);musicSend.connect(verb);
   }
-  function tone(f,d,type,vol,slide,at,dest){
-    if(!ctx) return;
-    var t=at||ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
-    o.type=type||"sine";o.frequency.setValueAtTime(f,t);
-    if(slide) o.frequency.exponentialRampToValueAtTime(slide,t+d);
-    g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-    o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+d+.02);
-  }
-  function hiss(at,dur,vol,ftype,freq,dest){
+  var verb=null, musicSend=null;
+  function hum(v){return v*(.85+Math.random()*.3)}           /* humanize loudness */
+  function env(g,at,a,peak,dcy){g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(peak,at+a);g.gain.exponentialRampToValueAtTime(.0001,at+a+dcy)}
+  function osc(type,f,at,dur,dest,detune){var o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,at);if(detune)o.detune.value=detune;o.connect(dest);o.start(at);o.stop(at+dur+.05);return o}
+  function noise(at,dur,ftype,freq,q,peak,dest,a){
     if(!ctx) return;
     var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
-    s.buffer=noiseBuf;f.type=ftype;f.frequency.value=freq;
-    g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.0001,at+dur);
-    s.connect(f);f.connect(g);g.connect(dest||musicBus);s.start(at);s.stop(at+dur+.02);
+    s.buffer=noiseBuf;s.playbackRate.value=.9+Math.random()*.2;f.type=ftype;f.frequency.value=freq;f.Q.value=q||.7;
+    env(g,at,a||.001,peak,dur);s.connect(f);f.connect(g);g.connect(dest||master);s.start(at,Math.random()*.4);s.stop(at+dur+.05);return f;
   }
+  function wet(node,amt){if(verb){var g=ctx.createGain();g.gain.value=amt;node.connect(g);g.connect(verb)}}
+
+  /* ---------- sound effects: percussive, organic, short ---------- */
   var sfx={
-    tick:function(){tone(1400,.04,"square",.05)},
-    slam:function(){tone(160,.25,"sine",.35,50)},
-    whoosh:function(){tone(300,.3,"triangle",.12,1200)},
-    swipe:function(){if(ctx)hiss(ctx.currentTime,.3,.25,"bandpass",2500,master)},
-    snap:function(){if(ctx){hiss(ctx.currentTime,.06,.4,"highpass",3000,master);tone(2200,.05,"square",.04)}},
-    chime:function(){tone(880,.5,"sine",.12);setTimeout(function(){tone(1320,.6,"sine",.1)},110)},
-    stop:function(){tone(90,.4,"sine",.45,40)}
+    tick:function(){if(!ctx)return;var t=ctx.currentTime,g=ctx.createGain();env(g,t,.001,hum(.16),.05);g.connect(master);
+      var o=osc("sine",1100+Math.random()*200,t,.06,g);o.frequency.exponentialRampToValueAtTime(520,t+.05);noise(t,.012,"bandpass",4000,2,.08)},
+    slam:function(){if(!ctx)return;var t=ctx.currentTime,g=ctx.createGain();env(g,t,.002,.7,.32);g.connect(master);wet(g,.25);
+      var o=osc("sine",120,t,.35,g);o.frequency.exponentialRampToValueAtTime(42,t+.22);
+      noise(t,.09,"lowpass",2200,.8,.45);noise(t,.16,"bandpass",1200,1.2,.22,null)},
+    whoosh:function(){if(!ctx)return;var t=ctx.currentTime,f=noise(t,.38,"bandpass",500,1.4,.32,null,.16);
+      if(f){f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(5000,t+.34)}},
+    swipe:function(){if(!ctx)return;var t=ctx.currentTime,f=noise(t,.26,"bandpass",5000,1,.34,null,.03);
+      if(f){f.frequency.setValueAtTime(6000,t);f.frequency.exponentialRampToValueAtTime(700,t+.24)}},
+    snap:function(){if(!ctx)return;var t=ctx.currentTime;noise(t,.05,"bandpass",2400,3,.55);noise(t+.004,.03,"highpass",6000,.7,.2)},
+    chime:function(){if(!ctx)return;var t=ctx.currentTime;[[784,0],[1175,.09],[1568,.18]].forEach(function(p){
+      var g=ctx.createGain();env(g,t+p[1],.004,.09,1.1);g.connect(master);wet(g,.6);
+      osc("sine",p[0],t+p[1],1.2,g);var g2=ctx.createGain();env(g2,t+p[1],.002,.03,.25);g2.connect(master);osc("sine",p[0]*2.76,t+p[1],.3,g2)})},
+    stop:function(){if(!ctx)return;var t=ctx.currentTime,g=ctx.createGain();env(g,t,.002,.9,.5);g.connect(master);wet(g,.4);
+      var o=osc("sine",95,t,.55,g);o.frequency.exponentialRampToValueAtTime(36,t+.4);noise(t,.22,"lowpass",900,.7,.5)}
   };
   function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
-  /* ---------- music: a little synth band, scored to the story ---------- */
-  var BPM=116, STEP=60/BPM/4, mode="off", step=0, nextT=0, timer=null;
+  /* ---------- music: a small live-feeling band, scored to the story ---------- */
+  var BPM=122, STEP=60/BPM/4, SWING=.14, mode="off", step=0, nextT=0, timer=null;
   function mf(n){return 440*Math.pow(2,(n-69)/12)}
-  function kick(at){tone(150,.32,"sine",.9,42,at,musicBus)}
-  function bass(at,n,len){
-    var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
-    o.type="sawtooth";o.frequency.value=mf(n);f.type="lowpass";f.frequency.value=520;
-    g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(.22,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+len);
-    o.connect(f);f.connect(g);g.connect(musicBus);o.start(at);o.stop(at+len+.02);
+  function kick(at,v){var g=ctx.createGain();env(g,at,.001,hum(v||.95),.3);g.connect(musicBus);
+    var o=osc("sine",165,at,.32,g);o.frequency.exponentialRampToValueAtTime(48,at+.09);noise(at,.008,"highpass",3000,.7,.18,musicBus)}
+  function clap(at,v){[0,.011,.022].forEach(function(o,i){noise(at+o,i<2?.012:.16,"bandpass",1500,1.6,hum(v||.5),musicBus)})}
+  function hat(at,v,open){noise(at,open?.16:.035,"highpass",8500,.7,hum(v||.14),musicBus)}
+  function shaker(at,v){noise(at,.05,"bandpass",6500,1.2,hum(v||.07),musicBus,.012)}
+  function bass(at,n,len,v){
+    var f=ctx.createBiquadFilter(),g=ctx.createGain();f.type="lowpass";f.Q.value=4;
+    f.frequency.setValueAtTime(1400,at);f.frequency.exponentialRampToValueAtTime(180,at+len*.8);
+    env(g,at,.006,hum(v||.2),len);f.connect(g);g.connect(musicBus);
+    osc("sawtooth",mf(n),at,len,f,-7);osc("sawtooth",mf(n),at,len,f,7);osc("sine",mf(n-12),at,len,g);
+  }
+  function stab(at,notes,v,len){                /* plucky detuned chord stab, house-piano feel */
+    var f=ctx.createBiquadFilter(),g=ctx.createGain();f.type="lowpass";f.Q.value=1.5;
+    f.frequency.setValueAtTime(3800,at);f.frequency.exponentialRampToValueAtTime(600,at+(len||.22));
+    env(g,at,.004,hum(v||.06),len||.24);f.connect(g);g.connect(musicBus);
+    notes.forEach(function(n){osc("sawtooth",mf(n),at,(len||.24)+.05,f,-9);osc("triangle",mf(n),at,(len||.24)+.05,f,8)});
   }
   function pad(at,notes,len,vol){
-    notes.forEach(function(n){
-      var o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=mf(n);
-      g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(vol,at+len*.3);g.gain.linearRampToValueAtTime(.0001,at+len);
-      o.connect(g);g.connect(musicBus);o.start(at);o.stop(at+len+.02);
-    });
+    var f=ctx.createBiquadFilter(),g=ctx.createGain();f.type="lowpass";f.frequency.value=1100;
+    g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(vol,at+len*.35);g.gain.linearRampToValueAtTime(.0001,at+len);
+    f.connect(g);g.connect(musicBus);
+    notes.forEach(function(n){osc("sawtooth",mf(n),at,len,f,-12);osc("sawtooth",mf(n),at,len,f,12)});
   }
+  function pluck(at,n,v){var g=ctx.createGain();env(g,at,.002,hum(v||.05),.28);g.connect(musicBus);osc("sine",mf(n),at,.3,g);
+    var g2=ctx.createGain();env(g2,at,.001,(v||.05)*.5,.06);g2.connect(musicBus);osc("triangle",mf(n+12),at,.08,g2)}
   var tenseRoots=[45,45,41,43];                                   /* A minor, pushy */
   var liftRoots=[50,45,47,43], liftChords=[[62,66,69],[61,64,69],[62,66,71],[62,67,71]]; /* D A Bm G, warm */
+  var hook=[69,-1,71,-1,73,-1,71,69,-1,-1,66,-1,69,-1,-1,-1];      /* short melodic hook, played every other bar */
   function playStep(s,at){
     var bar=Math.floor(s/16), b=s%16, storming=scenes[cur]&&scenes[cur].id==="s2";
+    if(b%2===1) at+=STEP*SWING;                                   /* swing the off-16ths: groove, not grid */
+    at+=Math.random()*.004;
     if(mode==="tense"){
-      if(b%4===0) kick(at);
-      if(b%2===1) hiss(at,.04,.12,"highpass",7000);
-      if(storming&&b%2===0) hiss(at,.03,.08,"highpass",9000);
-      if([0,3,6,10,13].indexOf(b)>-1) bass(at,tenseRoots[bar%4]-12,STEP*1.6);
-      if(storming&&b%4===2) tone(mf(tenseRoots[bar%4]+24+(b%8?3:0)),.08,"square",.04,0,at,musicBus);
+      if(b%4===0) kick(at,.9);
+      if(b===4||b===12) clap(at,.38);
+      if(b%2===1) hat(at,.1);
+      if(storming&&b%2===0) shaker(at,.09);
+      if([0,3,6,10,13].indexOf(b)>-1) bass(at,tenseRoots[bar%4]-12,STEP*1.7,.2);
+      if(storming&&(b===2||b===9)) stab(at,[tenseRoots[bar%4]+12,tenseRoots[bar%4]+15,tenseRoots[bar%4]+19],.05,.14);
     } else if(mode==="calm"){
-      if(b===0) pad(at,[50,57,62,66],STEP*16,.05);
+      if(b===0) pad(at,[50,57,62,66],STEP*16,.03);
+      if(b===0||b===6||b===10) pluck(at,[66,69,74][[0,6,10].indexOf(b)],.035);
     } else if(mode==="lift"){
       var r=liftRoots[bar%4], ch=liftChords[bar%4];
-      if(b%4===0) kick(at);
-      if(b===4||b===12) hiss(at,.14,.28,"bandpass",1600);
-      if(b%2===1) hiss(at,.035,.1,"highpass",8000);
-      if(b===0||b===7||b===10) bass(at,r-12,STEP*2.5);
-      if(b===0) pad(at,ch.map(function(n){return n-12}),STEP*16,.035);
-      var arp=[0,1,2,1,0,2,1,2]; tone(mf(ch[arp[b%8]]+12),.13,"triangle",.055,0,at,musicBus);
+      if(b%4===0) kick(at,.95);
+      if(b===4||b===12) clap(at,.5);
+      if(b%4===2) hat(at,.16,true); else if(b%2===1) hat(at,.08);
+      shaker(at,b%2?.05:.08);
+      if(b===0||b===7||b===10) bass(at,r-12,STEP*2.4,.21);
+      if(b===3||b===6||b===11||b===14) stab(at,ch,.055);
+      if(b===0) pad(at,ch.map(function(n){return n-12}),STEP*16,.016);
+      if(bar%2===1&&hook[b]>0) pluck(at,hook[b]+12,.045);
     }
   }
   function scheduler(){ while(nextT<ctx.currentTime+.15){ if(mode!=="off") playStep(step,nextT); step++; nextT+=STEP; } }
