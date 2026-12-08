@@ -414,9 +414,9 @@ var DEFAULT_FROM = "Jamie";
     /* small room reverb from a decaying noise impulse: takes the "bare beep" edge off */
     var len=Math.floor(ctx.sampleRate*1.4),ir=ctx.createBuffer(2,len,ctx.sampleRate);
     for(var c=0;c<2;c++){var ch=ir.getChannelData(c);for(var j=0;j<len;j++)ch[j]=(Math.random()*2-1)*Math.pow(1-j/len,3.2)}
-    verb=ctx.createConvolver();verb.buffer=ir;var vg=ctx.createGain();vg.gain.value=.32;verb.connect(vg);vg.connect(master);
+    verb=ctx.createConvolver();verb.buffer=ir;var vg=ctx.createGain();vg.gain.value=.18;verb.connect(vg);vg.connect(master);
     musicBus=ctx.createGain();musicBus.gain.value=0;musicBus.connect(master);
-    musicSend=ctx.createGain();musicSend.gain.value=.5;musicBus.connect(musicSend);musicSend.connect(verb);
+    musicSend=ctx.createGain();musicSend.gain.value=.22;musicBus.connect(musicSend);musicSend.connect(verb);
   }
   var verb=null, musicSend=null;
   function hum(v){return v*(.85+Math.random()*.3)}           /* humanize loudness */
@@ -483,28 +483,19 @@ var DEFAULT_FROM = "Jamie";
   var hook=[69,-1,71,-1,73,-1,71,69,-1,-1,66,-1,69,-1,-1,-1];      /* short melodic hook, played every other bar */
   function playStep(s,at){
     var bar=Math.floor(s/16), b=s%16, storming=scenes[cur]&&scenes[cur].id==="s2";
-    if(b%2===1) at+=STEP*SWING;                                   /* swing the off-16ths: groove, not grid */
-    at+=Math.random()*.004;
     if(mode==="tense"){
       if(b%4===0) kick(at,.9);
-      if(b===4||b===12) clap(at,.38);
       if(b%2===1) hat(at,.1);
-      if(storming&&b%2===0) shaker(at,.09);
       if([0,3,6,10,13].indexOf(b)>-1) bass(at,tenseRoots[bar%4]-12,STEP*1.7,.2);
-      if(storming&&(b===2||b===9)) stab(at,[tenseRoots[bar%4]+12,tenseRoots[bar%4]+15,tenseRoots[bar%4]+19],.05,.14);
     } else if(mode==="calm"){
       if(b===0) pad(at,[50,57,62,66],STEP*16,.03);
-      if(b===0||b===6||b===10) pluck(at,[66,69,74][[0,6,10].indexOf(b)],.035);
     } else if(mode==="lift"){
       var r=liftRoots[bar%4], ch=liftChords[bar%4];
       if(b%4===0) kick(at,.95);
       if(b===4||b===12) clap(at,.5);
-      if(b%4===2) hat(at,.16,true); else if(b%2===1) hat(at,.08);
-      shaker(at,b%2?.05:.08);
+      if(b%4===2) hat(at,.11);
       if(b===0||b===7||b===10) bass(at,r-12,STEP*2.4,.21);
-      if(b===3||b===6||b===11||b===14) stab(at,ch,.055);
-      if(b===0) pad(at,ch.map(function(n){return n-12}),STEP*16,.016);
-      if(bar%2===1&&hook[b]>0) pluck(at,hook[b]+12,.045);
+      if(b===6||b===14) stab(at,ch,.05);
     }
   }
   function scheduler(){ while(nextT<ctx.currentTime+.15){ if(mode!=="off") playStep(step,nextT); step++; nextT+=STEP; } }
@@ -513,12 +504,12 @@ var DEFAULT_FROM = "Jamie";
     var t=ctx.currentTime;
     musicBus.gain.cancelScheduledValues(t);
     if(m==="off"){ musicBus.gain.setValueAtTime(hardCut?0:musicBus.gain.value,t); if(!hardCut) musicBus.gain.linearRampToValueAtTime(0,t+.3); }
-    else { musicBus.gain.setValueAtTime(Math.max(musicBus.gain.value,.0001),t); musicBus.gain.linearRampToValueAtTime(m==="calm"?.9:.75,t+.15);
+    else { musicBus.gain.setValueAtTime(Math.max(musicBus.gain.value,.0001),t); musicBus.gain.linearRampToValueAtTime(m==="calm"?.8:.55,t+.15);
       if(mode==="off"||mode==="calm") step=Math.ceil(step/16)*16; }
     mode=m;
     if(!timer){ nextT=ctx.currentTime+.05; timer=setInterval(scheduler,25); }
   }
-  function musicPause(p){ if(musicBus) musicBus.gain.setTargetAtTime(p?0:(mode==="off"?0:.75),ctx.currentTime,.05) }
+  function musicPause(p){ if(musicBus) musicBus.gain.setTargetAtTime(p?0:(mode==="off"?0:.55),ctx.currentTime,.05) }
   function modeFor(id){ return (id==="s1"||id==="s2")?"tense":(id==="s3"?"calm":"lift") }
 
   /* ---------- story engine ---------- */
@@ -552,8 +543,8 @@ var DEFAULT_FROM = "Jamie";
     s6:function(){sfx.whoosh();later(1300,function(){sfx.slam();shake();buzz(25)})},
     s7:function(){sfx.chime()},
     s8:function(){sfx.whoosh()},
-    sp:function(){later(500,sfx.slam);later(1100,function(){sfx.slam();shake();buzz(25)});later(2000,sfx.tick);later(2600,sfx.tick);later(3200,sfx.snap)},
-    sprice:function(){later(400,function(){sfx.slam();shake();buzz(40)});later(1600,sfx.tick);later(2000,sfx.tick);later(2400,sfx.tick)},
+    sp:function(){later(1100,function(){sfx.slam();shake();buzz(25)})},
+    sprice:function(){later(400,function(){sfx.slam();shake();buzz(40)})},
     s9:function(){sfx.chime();buzz([20,60,20])}
   };
 
